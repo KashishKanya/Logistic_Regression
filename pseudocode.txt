@@ -1,0 +1,32 @@
+Algorithm: Logistic_Regression_Gradient_Descent
+Input: Feature vector X, Target vector Y,
+       Learning rate α, Number of epochs T
+Output: Parameters b0, b1
+
+1. Read input arrays X and Y
+2. Initialize b0 ← 0, b1 ← 0
+3. Set learning rate α and epochs T
+
+4. Define sigmoid function:
+       sigmoid(z) = 1 / (1 + e^(−z))
+
+5. For i = 1 to T do:
+       z ← b0 + b1 * X
+       y_pred ← sigmoid(z)
+
+       db0 ← mean(y_pred − Y)
+       db1 ← mean((y_pred − Y) * X)
+
+       b0 ← b0 − α * db0
+       b1 ← b1 − α * db1
+
+6. Print final values of b0 and b1
+
+7. Generate new input values x_line
+8. Compute prediction curve:
+       y_line ← sigmoid(b0 + b1 * x_line)
+
+9. Plot original data points (X, Y)
+10. Plot sigmoid curve (x_line, y_line)
+
+11. Return b0, b1
